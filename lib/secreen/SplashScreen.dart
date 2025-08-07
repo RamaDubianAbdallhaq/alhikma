@@ -1,5 +1,5 @@
-
-
+import 'package:alhikma/main.dart';
+import 'package:alhikma/secreen/VoiceComparePage.dart';
 import 'package:flutter/material.dart';
 import 'package:animated_text_kit/animated_text_kit.dart';
 
@@ -78,6 +78,13 @@ class _SplashScreenState extends State<SplashScreen>
       setState(() {
         _showText = true;
       });
+    });
+
+    // بعد انتهاء الأنيميشن انتقل للصفحة التالية
+    Future.delayed(Duration(milliseconds: 4500), () {
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (context) => const ComparePage()),
+      );
     });
   }
 

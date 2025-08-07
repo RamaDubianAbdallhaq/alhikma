@@ -17,7 +17,7 @@ class RecorderService {
       await _recorder.openRecorder();
       await _recorder.startRecorder(toFile: path);
 
-      await Future.delayed(const Duration(seconds: 5));
+      await Future.delayed(const Duration(seconds: 4));
 
       await _recorder.stopRecorder();
       await _recorder.closeRecorder();
