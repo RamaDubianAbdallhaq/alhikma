@@ -12,7 +12,9 @@
 //   }
 // }
 
+import 'package:alhikma/secreen/CoursesPage.dart';
 import 'package:alhikma/secreen/VoiceComparePage.dart';
+import 'package:alhikma/secreen/hadith_screen.dart';
 import 'package:alhikma/service/AudioService.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -31,9 +33,32 @@ class MyApp extends StatelessWidget {
     return ChangeNotifierProvider(
       create: (_) => CompareViewModel(),
       child: const MaterialApp(
-        home: ComparePage(),
+        home: HadithScreen(),
+
+        //  home: CoursesPage(),
         debugShowCheckedModeBanner: false,
       ),
     );
   }
 }
+
+// //3
+// import 'package:alhikma/secreen/hadith_screen.dart';
+// import 'package:flutter/material.dart';
+
+// void main() {
+//   runApp(const MyApp());
+// }
+
+// class MyApp extends StatelessWidget {
+//   const MyApp({super.key});
+//   @override
+//   Widget build(BuildContext context) {
+//     return MaterialApp(
+//       title: 'Voice Compare App - PVM',
+//       debugShowCheckedModeBanner: false,
+//       theme: ThemeData.light(),
+//       home: const HadithScreen(),
+//     );
+//   }
+// }

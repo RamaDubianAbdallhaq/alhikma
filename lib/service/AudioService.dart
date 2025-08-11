@@ -45,6 +45,11 @@
 
 
 
+
+
+
+
+
 // lib/services/audio_service.dart
 
 import 'dart:typed_data';
@@ -137,3 +142,29 @@ class AudioService {
   /// هل هو قيد التشغيل؟
   static bool get isPlaying => _player.isPlaying;
 }
+
+
+
+// import 'package:just_audio/just_audio.dart';
+
+// class AudioService {
+//   final AudioPlayer _player = AudioPlayer();
+
+//   Future<void> playAsset(String assetPath) async {
+//     await _player.setAsset(assetPath);
+//     _player.play();
+//   }
+
+//   Future<void> playFile(String filePath) async {
+//     await _player.setFilePath(filePath);
+//     _player.play();
+//   }
+
+//   Future<void> stop() async {
+//     await _player.stop();
+//   }
+
+//   void dispose() {
+//     _player.dispose();
+//   }
+// }

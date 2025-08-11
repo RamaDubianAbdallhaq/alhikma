@@ -32,7 +32,7 @@ import '../utils/levenshtein.dart';
 
 class SimilarityService {
   static ComparisonResult compare(String original, String transcribed) {
-    final similarity = Levenshtein.compare(original, transcribed);
+    final similarity = SimilarityUtils.compare(original, transcribed);
     final extraWords = _findExtraWords(original, transcribed);
     return ComparisonResult(
       originalText: original,

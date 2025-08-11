@@ -125,6 +125,11 @@
 //     );
 //   }
 // }
+
+
+
+
+import 'package:alhikma/componnent/EditableWordsText.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../viewmodels/compare_view_model.dart';
@@ -189,23 +194,32 @@ class ComparePage extends StatelessWidget {
                 "النص المحول (يمكن تعديله):",
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
-              TextField(
-                maxLines: 5,
-                minLines: 3,
+
+              EditableWordsText(
+                text: vm.editableTranscribedText,
                 enabled: !vm.isBusy && vm.editableTranscribedText.isNotEmpty,
-                controller: TextEditingController(
-                    text: vm.editableTranscribedText,
-                  )
-                  ..selection = TextSelection.fromPosition(
-                    TextPosition(offset: vm.editableTranscribedText.length),
-                  ),
-                onChanged: (val) {
-                  vm.editableTranscribedText = val;
-                  vm.notifyListeners(); // مهم لتحديث الواجهة عند تعديل النص
+                onTextChanged: (newText) {
+                  vm.editableTranscribedText = newText;
+                  vm.notifyListeners();
                 },
-                decoration: const InputDecoration(border: OutlineInputBorder()),
               ),
 
+              // TextField(
+              //   maxLines: 5,
+              //   minLines: 3,
+              //   enabled: !vm.isBusy && vm.editableTranscribedText.isNotEmpty,
+              //   controller: TextEditingController(
+              //       text: vm.editableTranscribedText,
+              //     )
+              //     ..selection = TextSelection.fromPosition(
+              //       TextPosition(offset: vm.editableTranscribedText.length),
+              //     ),
+              //   onChanged: (val) {
+              //     vm.editableTranscribedText = val;
+              //     vm.notifyListeners(); // مهم لتحديث الواجهة عند تعديل النص
+              //   },
+              //   decoration: const InputDecoration(border: OutlineInputBorder()),
+              // ),
               const SizedBox(height: 20),
 
               ElevatedButton(
