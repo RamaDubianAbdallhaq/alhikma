@@ -75,19 +75,19 @@ class _TranscriptionBoxState extends State<TranscriptionBox> {
       padding: const EdgeInsets.all(12.0),
       child: Column(
         children: [
-          Text(
-            widget.hadith.title,
-            style: const TextStyle(fontWeight: FontWeight.bold),
-          ),
+          // Text(
+          //   widget.hadith.title,
+          //   style: const TextStyle(fontWeight: FontWeight.bold),
+          // ),
           const SizedBox(height: 12),
-          if (vm.recordedPath != null)
-            Card(
-              child: ListTile(
-                leading: const Icon(Icons.mic),
-                title: const Text('تسجيل محفوظ'),
-                subtitle: Text(vm.recordedPath!),
-              ),
-            ),
+          // if (vm.recordedPath != null)
+          //   Card(
+          //     child: ListTile(
+          //       leading: const Icon(Icons.mic),
+          //       title: const Text('تسجيل محفوظ'),
+          //       subtitle: Text(vm.recordedPath!),
+          //     ),
+          //   ),
           const SizedBox(height: 12),
           TextField(
             controller: _controller,
@@ -100,39 +100,42 @@ class _TranscriptionBoxState extends State<TranscriptionBox> {
               vm.editableTranscribedText = v;
             },
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 100),
           Wrap(
-            spacing: 8,
+            spacing: 10,
             children: [
-              ElevatedButton(
-                onPressed:
-                    vm.isRecording
-                        ? () async {
-                          await vm.stopRecording();
-                        }
-                        : () async {
-                          await vm.startRecording();
-                        },
-                child: Text(vm.isRecording ? 'إيقاف التسجيل' : 'تسجيل'),
-              ),
-              ElevatedButton(
-                onPressed:
-                    vm.recordedPath != null
-                        ? () async {
-                          await vm.playRecorded();
-                        }
-                        : null,
-                child: const Text('إعادة الاستماع'),
-              ),
-              ElevatedButton(
-                onPressed:
-                    vm.recordedPath != null
-                        ? () async {
-                          await vm.transcribeAndCompare(widget.hadith);
-                        }
-                        : null,
-                child: const Text('إرسال للتفريغ'),
-              ),
+              Spacer(),
+              // ElevatedButton(
+              //   onPressed:
+              //       vm.isRecording
+              //           ? () async {
+              //             await vm.stopRecording();
+              //           }
+              //           : () async {
+              //             await vm.startRecording();
+              //           },
+              //   child: Text(vm.isRecording ? 'إيقاف التسجيل' : 'تسجيل'),
+              // ),
+
+              // ElevatedButton(
+              //   onPressed:
+              //       vm.recordedPath != null
+              //           ? () async {
+              //             await vm.playRecorded();
+              //           }
+              //           : null,
+              //   child: const Text('إعادة الاستماع'),
+              // ),
+              // ElevatedButton(
+              //   onPressed:
+              //       vm.recordedPath != null
+              //           ? () async {
+              //             await vm.transcribeAndCompare(widget.hadith);
+              //           }
+              //           : null,
+              //   child: const Text('إرسال للتفريغ'),
+              // ),
+              SizedBox(width: 140, height: 100),
               ElevatedButton(
                 onPressed: () async {
                   final res = await vm.compareEditedText(widget.hadith);
@@ -171,7 +174,11 @@ class _TranscriptionBoxState extends State<TranscriptionBox> {
                         ),
                   );
                 },
-                child: const Text('مقارنة النص المعدل'),
+
+                child: const Text(
+                  '  عرض نتيجة  ',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
               ),
             ],
           ),

@@ -129,7 +129,7 @@
 
 
 
-import 'package:alhikma/componnent/EditableWordsText.dart';
+import 'package:alhikma/components/EditableWordsText.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../viewmodels/compare_view_model.dart';

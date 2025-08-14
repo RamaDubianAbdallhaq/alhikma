@@ -536,10 +536,11 @@
 //   }
 // }
 
-// lib/screen/HadithScreen.dart
+// // lib/screen/HadithScreen.dart
 
 import 'package:alhikma/config/AppColors.dart';
 import 'package:alhikma/secreen/LayoutScreen.dart';
+import 'package:alhikma/secreen/ProfilePage.dart';
 import 'package:alhikma/secreen/TranscriptionBox.dart';
 import 'package:alhikma/secreen/audio_dialog.dart';
 import 'package:alhikma/secreen/BottomNavBar.dart'; // تأكد من استيراد الـ Widget الجديد
@@ -550,19 +551,11 @@ import '../models/hadith.dart';
 import '../viewmodels/hadith_viewmodel.dart';
 
 class HadithScreen extends StatelessWidget {
-  const HadithScreen({super.key});
+  final Hadith hadith;
+  const HadithScreen({super.key, required this.hadith});
 
   @override
   Widget build(BuildContext context) {
-    final hadith = Hadith(
-      id: '1',
-      title: 'عن أمير المؤمنين أبي حفص عمر بن الخطاب',
-      audioAssetPath: 'assets/audio/hadith_sample.mp3',
-      originalText:
-          'قال: سمعتُ رسولَ اللهِ ﷺ يقولُ: "إنَّما الأعمالُ بالنِّيَّات، وإنَّما لامرئٍ ما نوى، فمَن كانت هجرتُه إلى اللهِ ورسولِه، فهجرتُه إلى اللهِ ورسولِه، ومَن كانت هجرتُه لدُنيا يُصيبُها، أوِ امرأةٍ يَنكِحُها، فهجرتُه إلى ما هاجرَ إليه".',
-      text: '',
-    );
-
     return ChangeNotifierProvider(
       create: (_) => HadithViewModel(),
       child: Consumer<HadithViewModel>(
@@ -573,9 +566,7 @@ class HadithScreen extends StatelessWidget {
               backgroundColor: AppColors.primary,
               leading: IconButton(
                 icon: const Icon(Icons.arrow_back, color: Colors.white),
-                onPressed: () {
-                  // TODO: Handle back button
-                },
+                onPressed: () => Navigator.of(context).pop(),
               ),
               title: const Text(
                 'حديث النيات',
@@ -585,30 +576,25 @@ class HadithScreen extends StatelessWidget {
                 ),
               ),
               centerTitle: true,
+
               actions: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      const Icon(Icons.person, color: Colors.white, size: 28),
-                      Positioned(
-                        top: 10,
-                        right: 8,
-                        child: Container(
-                          width: 8,
-                          height: 8,
-                          decoration: BoxDecoration(
-                            color: AppColors.notificationBadge,
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                        ),
+                Builder(
+                  builder: (context) {
+                    return IconButton(
+                      icon: const Icon(
+                        Icons.person_outline,
+                        color: Colors.white,
+                        size: 30,
                       ),
-                    ],
-                  ),
+                      onPressed: () {
+                        Scaffold.of(context).openEndDrawer();
+                      },
+                    );
+                  },
                 ),
               ],
             ),
+            endDrawer: const Drawer(child: ProfilePage()),
             body: SingleChildScrollView(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -619,26 +605,12 @@ class HadithScreen extends StatelessWidget {
                     padding: const EdgeInsets.all(16),
                     margin: const EdgeInsets.only(bottom: 16),
                     decoration: BoxDecoration(
-                      color: AppColors.narratorCardBackground,
+                      // color: AppColors.narratorCardBackground,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        const Text(
-                          'سمع الحديث النبوي',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16,
-                            color: AppColors.darkText,
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        const Icon(
-                          Icons.error_outline,
-                          color: AppColors.primary,
-                        ),
-                        const Spacer(),
                         Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 8,
@@ -648,6 +620,7 @@ class HadithScreen extends StatelessWidget {
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(12),
                           ),
+
                           child: Row(
                             children: [
                               const Icon(
@@ -666,11 +639,36 @@ class HadithScreen extends StatelessWidget {
                             ],
                           ),
                         ),
+                        const Spacer(),
+                        ElevatedButton(
+                          onPressed: () {
+                            // نفس المنطق الأصلي
+                            showDialog(
+                              context: context,
+                              builder:
+                                  (_) => AudioDialog(
+                                    onListen: () async {
+                                      await vm.playHadith(hadith);
+                                    },
+                                  ),
+                            );
+                          },
+
+                          child: const Text(
+                            ' ! سمع الحديث النبوي',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 19,
+                            ),
+                          ),
+                        ),
+
+                        const SizedBox(width: 8),
+                        const Icon(Icons.report, color: AppColors.lightText),
                       ],
                     ),
                   ),
 
-                  // بطاقة الراوي
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(16),
@@ -692,47 +690,47 @@ class HadithScreen extends StatelessWidget {
                   ),
 
                   // بطاقة نص الحديث
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(16),
-                    margin: const EdgeInsets.only(bottom: 16),
-                    decoration: BoxDecoration(
-                      color: AppColors.transparentCardBackground,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: Colors.grey.shade300),
-                    ),
-                    child: Text(
-                      hadith.originalText,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        color: AppColors.darkText,
-                        height: 1.5,
-                      ),
-                      textAlign: TextAlign.right,
-                    ),
-                  ),
+                  // Container(
+                  //   width: double.infinity,
+                  //   padding: const EdgeInsets.all(16),
+                  //   margin: const EdgeInsets.only(bottom: 16),
+                  //   decoration: BoxDecoration(
+                  //     color: AppColors.transparentCardBackground,
+                  //     borderRadius: BorderRadius.circular(12),
+                  //     border: Border.all(color: Colors.grey.shade300),
+                  //   ),
+                  //   child: Text(
+                  //     hadith.originalText,
+                  //     style: const TextStyle(
+                  //       fontSize: 18,
+                  //       color: AppColors.darkText,
+                  //       height: 1.5,
+                  //     ),
+                  //     textAlign: TextAlign.right,
+                  //   ),
+                  // ),
 
                   // هنا يأتي الـ TranscriptionBox
                   TranscriptionBox(hadith: hadith),
 
                   // زر عرض النتيجة
-                  ElevatedButton(
-                    onPressed: () {
-                      // TODO: Handle 'عرض النتيجة' action
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.grey.shade400,
-                      foregroundColor: AppColors.darkText,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    child: const Text(
-                      'عرض النتيجة',
-                      style: TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                  ),
+                  // ElevatedButton(
+                  //   onPressed: () {
+                  //     // TODO: Handle 'عرض النتيجة' action
+                  //   },
+                  //   style: ElevatedButton.styleFrom(
+                  //     backgroundColor: Colors.grey.shade400,
+                  //     foregroundColor: AppColors.darkText,
+                  //     padding: const EdgeInsets.symmetric(vertical: 12),
+                  //     shape: RoundedRectangleBorder(
+                  //       borderRadius: BorderRadius.circular(12),
+                  //     ),
+                  //   ),
+                  //   child: const Text(
+                  //     'عرض النتيجة',
+                  //     style: TextStyle(fontWeight: FontWeight.bold),
+                  //   ),
+                  // ),
                 ],
               ),
             ),
@@ -744,7 +742,8 @@ class HadithScreen extends StatelessWidget {
                   isRecording: vm.isRecording,
                   isPlaying: vm.isPlayingHadith || vm.isPlayingRecorded,
                   duration: vm.duration, // الآن يأتي من الـ ViewModel
-                   audioAmplitudes: vm.audioAmplitudes, // الآن يأتي من الـ ViewModel
+                  audioAmplitudes:
+                      vm.audioAmplitudes, // الآن يأتي من الـ ViewModel
                 ),
                 BottomNavBar(
                   onListen: () => vm.playHadith(hadith),

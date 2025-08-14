@@ -1,7 +1,7 @@
 
 
 
-
+import 'package:alhikma/Models/LoginModel.dart';
 
 abstract class AppSates {}
 
@@ -24,46 +24,31 @@ class LoginError extends AppSates {
 
 
 
-class TeacherSuccess extends AppSates {}
+class registerSuccess extends AppSates {}
 
-class TeacherError extends AppSates {
+class registerError extends AppSates {
   final String message;
-  TeacherError(this.message);
+  registerError(this.message);
 }
 
 
 
-class ParentSuccess extends AppSates {}
+class LogoutSuccess extends AppSates {}
 
-class ParentError extends AppSates {
-  final String message;
-  ParentError(this.message);
+
+
+abstract class ProfileState {}
+
+class ProfileInitial extends ProfileState {}
+
+class ProfileLoading extends ProfileState {}
+
+class ProfileLoaded extends ProfileState {
+  final LoginModel profile;
+  ProfileLoaded(this.profile);
 }
 
-
-
-class CreateBusMentorSuccess extends AppSates {}
-
-class CreateBusMentorError extends AppSates {
+class ProfileError extends ProfileState {
   final String message;
-  CreateBusMentorError(this.message);
-}
-
-
-
-
-class CreateClassSuccess extends AppSates {}
-
-class CreateClassError extends AppSates {
-  final String message;
-  CreateClassError(this.message);
-}
-
-
-
-class StudentSuccess extends AppSates {}
-
-class StudentError extends AppSates {
-  final String message;
-  StudentError(this.message);
+  ProfileError(this.message);
 }
